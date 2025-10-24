@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CV Builder App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #f4f4f4;
+    }
+    h2 {
+        background: #007bff;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        width: fit-content;
+    }
+    form {
+        background: white;
+        padding: 15px;
+        border-radius: 5px;
+        width: 450px;
+    }
+    label {
+        font-weight: bold;
+    }
+    input, textarea {
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    button {
+        background: #007bff;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #0056d3;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>CV Builder Form</h2>
+
+<!-- ✅ Single Form -->
+<form onsubmit="return validateForm()">
+
+    <!-- Personal Information -->
+    <h3>Personal Information</h3>
+    <label>Full Name:</label>
+    <input type="text" id="name">
+
+    <label>Email:</label>
+    <input type="text" id="email">
+
+    <label>Age:</label>
+    <input type="text" id="age">
+
+    <!-- Educational Info -->
+    <h3>Educational Information</h3>
+    <label>Degree:</label>
+    <input type="text" id="degree">
+
+    <label>CGPA:</label>
+    <input type="text" id="cgpa">
+
+    <!-- Work Experience -->
+    <h3>Work Experience</h3>
+    <textarea id="experience" placeholder="Enter your work experience here..."></textarea>
+
+    <!-- Skills -->
+    <h3>Skills</h3>
+    <input type="text" id="skills" placeholder="HTML, CSS, JS…">
+
+    <!-- Languages -->
+    <h3>Languages</h3>
+    <input type="text" id="languages" placeholder="Urdu, English…">
+
+    <!-- References -->
+    <h3>References</h3>
+    <textarea id="references" placeholder="Enter references..."></textarea>
+
+    <button type="submit">Submit CV</button>
+</form>
+
+
+<script>
+// ✔ Check only letters (String values)
+function isString(value) {
+    return /^[A-Za-z\s]+$/.test(value);
+}
+
+// ✔ Check integer only
+function isInteger(value) {
+    return /^[0-9]+$/.test(value);
+}
+
+// ✔ Check float only (example: 3.2)
+function isFloat(value) {
+    return /^[0-9]*\.[0-9]+$/.test(value);
+}
+
+// ✔ Allowed special characters in Email
+function validEmail(value) {
+    return /^[A-Za-z0-9_.@]+$/.test(value);
+}
+
+function validateForm() {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let age = document.getElementById("age").value.trim();
+    let degree = document.getElementById("degree").value.trim();
+    let cgpa = document.getElementById("cgpa").value.trim();
+
+    // ✅ 1️⃣ Empty Field Check
+    if (name === "" || email === "" || age === "" ||
+        degree === "" || cgpa === "") {
+        alert("⚠ Please fill all required fields!");
+        return false;
+    }
+
+    // ✅ 2️⃣ String Check for Name + Degree
+    if (!isString(name) || !isString(degree)) {
+        alert("❌ Name and Degree must contain alphabets only!");
+        return false;
+    }
+
+    // ✅ 3️⃣ Integer Check for Age
+    if (!isInteger(age)) {
+        alert("❌ Age must be a number only!");
+        return false;
+    }
+
+    // ✅ 4️⃣ Float Check for CGPA
+    if (!isFloat(cgpa)) {
+        alert("❌ CGPA must be a float value like 3.5");
+        return false;
+    }
+
+    // ✅ 5️⃣ Special Character Validation for Email
+    if (!validEmail(email)) {
+        alert("❌ Email contains invalid characters! Allowed: _, @, .");
+        return false;
+    }
+
+    alert("✅ CV Submitted Successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
